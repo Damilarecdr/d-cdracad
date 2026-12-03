@@ -1,0 +1,721 @@
+
+{% load static %}
+
+<style>
+/* =====================================================
+   D-CDR ACADEMY NAVBAR
+   DEEP BLUE & GOLD RESPONSIVE DESIGN
+===================================================== */
+
+:root {
+    --nav-deep-blue: #020817;
+    --nav-blue: #0B2250;
+    --nav-primary: #174EA6;
+    --nav-light-blue: #3B82F6;
+    --nav-gold: #FACC15;
+    --nav-gold-light: #FFE580;
+    --nav-white: #FFFFFF;
+}
+
+/* NAVBAR */
+nav {
+    position: relative;
+    z-index: 5000;
+    width: 100%;
+    min-height: 80px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: linear-gradient(
+        110deg,
+        var(--nav-deep-blue),
+        var(--nav-blue),
+        #123D79
+    );
+
+    border-bottom: 1px solid rgba(250, 204, 21, 0.25);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* LOGO */
+.logo-wrapper {
+    flex-shrink: 0;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.brand-name {
+    color: var(--nav-white);
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* DESKTOP NAV LINKS */
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    list-style: none;
+}
+
+.nav-links a {
+    display: block;
+    padding: 12px 11px;
+    color: #E5EDFF;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    border-radius: 8px;
+    transition: 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--nav-gold);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* DESKTOP BUTTONS */
+.btns {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.btns a.login-btn,
+.btns button.login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border: 1px solid rgba(250, 204, 21, 0.65);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--nav-white);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.btns a.login-btn:hover,
+.btns button.login-btn:hover {
+    background: var(--nav-gold);
+    color: var(--nav-deep-blue);
+}
+
+/* CREATE ACCOUNT BUTTON */
+.btns a[href*="register"] {
+    background: var(--nav-gold);
+    color: var(--nav-deep-blue);
+    border-color: var(--nav-gold);
+}
+
+.btns a[href*="register"]:hover {
+    background: var(--nav-gold-light);
+}
+
+/* MOBILE TOGGLE */
+.menu {
+    display: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(250, 204, 21, 0.5);
+    border-radius: 9px;
+    color: var(--nav-gold);
+    font-size: 27px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   MOBILE OVERLAY
+===================================================== */
+
+.mobile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 7000;
+    background: rgba(0, 0, 0, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+.mobile-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* =====================================================
+   MOBILE SIDEBAR
+===================================================== */
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(85%, 350px);
+    height: 100vh;
+    height: 100dvh;
+    z-index: 7001;
+
+    padding: 25px 20px;
+    overflow-y: auto;
+
+    background: linear-gradient(
+        155deg,
+        #020817,
+        #0B2250,
+        #123D79
+    );
+
+    border-left: 1px solid rgba(250, 204, 21, 0.25);
+
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-menu.active {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+/* SIDEBAR HEADER */
+.mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.mobile-brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.close-menu {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 8px;
+    color: var(--nav-gold);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* MOBILE NAVIGATION LINKS */
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mobile-nav-links a {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #E5EDFF;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.mobile-nav-links a:hover {
+    color: var(--nav-gold);
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(250,204,21,0.2);
+}
+
+/* MOBILE BUTTONS */
+.mobile-nav-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.mobile-nav-buttons a,
+.mobile-nav-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid rgba(250,204,21,0.65);
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mobile-nav-buttons a:first-child {
+    background: var(--nav-gold);
+    color: var(--nav-deep-blue);
+    border-color: var(--nav-gold);
+}
+
+.mobile-nav-buttons a:hover,
+.mobile-nav-buttons button:hover {
+    background: var(--nav-gold-light);
+    color: var(--nav-deep-blue);
+}
+
+/* SIDEBAR FOOTER */
+.mobile-menu-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    color: #AFC5EA;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* PREVENT BACKGROUND SCROLL */
+body.mobile-nav-open {
+    overflow: hidden;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media screen and (max-width: 1100px) {
+    nav {
+        gap: 15px;
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        padding: 10px 7px;
+        font-size: 13px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .btns {
+        gap: 6px;
+    }
+
+    .btns a.login-btn,
+    .btns button.login-btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 900px) {
+
+    nav {
+        display: flex !important;
+        width: 100%;
+        min-height: 70px;
+        padding: 10px 16px;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .logo-wrapper {
+        display: block !important;
+        flex: 1;
+    }
+
+    .brand-link {
+        display: flex !important;
+        align-items: center;
+    }
+
+    .logo-img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .nav-links,
+    .btns {
+        display: none !important;
+    }
+
+    .menu {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    nav {
+        min-height: 65px;
+        padding: 8px 12px;
+    }
+
+    .logo-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-name {
+        font-size: 15px;
+    }
+
+    .menu {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media screen and (max-width: 350px) {
+    .brand-name {
+        font-size: 13px;
+    }
+
+    .logo-img {
+        width: 35px;
+        height: 35px;
+    }
+}
+</style>
+
+
+<!-- =====================================================
+     MAIN NAVBAR
+===================================================== -->
+
+<nav>
+
+    <!-- LOGO AND BRAND NAME -->
+    <div class="logo-wrapper">
+
+        <a href="{% url 'home' %}" class="brand-link">
+
+            {% if navbar.logo %}
+                <img
+                    src="{{ navbar.logo.url }}"
+                    class="logo-img"
+                    alt="{{ navbar.name|default:'D-CDR ACADEMY' }}"
+                >
+            {% else %}
+                <img
+                    src="{% static 'img/logo.png' %}"
+                    class="logo-img"
+                    alt="D-CDR ACADEMY"
+                >
+            {% endif %}
+
+            <span class="brand-name">
+                D-CDR ACADEMY
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <!-- DESKTOP NAVIGATION -->
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#tutors">Our Tutors</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+
+    <!-- DESKTOP BUTTONS -->
+    <div class="btns">
+
+        {% if request.user.is_authenticated %}
+
+            <a href="{% url 'dashboard' %}" class="login-btn">
+                Continue Learning
+            </a>
+
+            <form
+                method="post"
+                action="{% url 'logout' %}"
+                style="display:inline; margin:0;"
+            >
+                {% csrf_token %}
+                <button type="submit" class="login-btn">
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'register' %}" class="login-btn">
+                Create Account
+            </a>
+
+            <a href="{% url 'login' %}" class="login-btn">
+                Login
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- MOBILE TOGGLE -->
+    <button
+        type="button"
+        class="menu"
+        id="menu"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+    >
+        <span id="menuIcon">☰</span>
+    </button>
+
+</nav>
+
+
+<!-- =====================================================
+     MOBILE OVERLAY
+===================================================== -->
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+
+<!-- =====================================================
+     MOBILE SIDEBAR
+===================================================== -->
+
+<aside
+    class="mobile-menu"
+    id="mobileMenu"
+    aria-hidden="true"
+>
+
+    <div class="mobile-menu-header">
+
+        <div class="mobile-brand">
+
+            {% if navbar.logo %}
+                <img src="{{ navbar.logo.url }}" alt="D-CDR Academy">
+            {% else %}
+                <img src="{% static 'img/logo.png' %}" alt="D-CDR Academy">
+            {% endif %}
+
+            <span>D-CDR ACADEMY</span>
+
+        </div>
+
+        <button
+            type="button"
+            class="close-menu"
+            id="closeMenu"
+            aria-label="Close navigation menu"
+        >
+            &times;
+        </button>
+
+    </div>
+
+
+    <!-- MOBILE NAVIGATION LINKS -->
+    <div class="mobile-nav-links">
+
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#tutors">Our Tutors</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+
+    </div>
+
+
+    <!-- MOBILE AUTHENTICATION BUTTONS -->
+    <div class="mobile-nav-buttons">
+
+        {% if request.user.is_authenticated %}
+
+            <a href="{% url 'dashboard' %}">
+                Continue Learning
+            </a>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'register' %}">
+                Create Account
+            </a>
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="mobile-menu-footer">
+        &copy; {% now "Y" %} D-CDR Academy. All Rights Reserved.
+    </div>
+
+</aside>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+(function () {
+
+    function initializeMobileNavbar() {
+
+        const menu = document.getElementById("menu");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const overlay = document.getElementById("mobileOverlay");
+        const closeButton = document.getElementById("closeMenu");
+        const menuIcon = document.getElementById("menuIcon");
+
+        if (!menu || !mobileMenu || !overlay || !closeButton) {
+            return;
+        }
+
+        function openMenu() {
+
+            mobileMenu.classList.add("active");
+            overlay.classList.add("active");
+
+            document.body.classList.add("mobile-nav-open");
+
+            menu.setAttribute("aria-expanded", "true");
+            menu.setAttribute("aria-label", "Close navigation menu");
+
+            mobileMenu.setAttribute("aria-hidden", "false");
+
+            if (menuIcon) {
+                menuIcon.textContent = "✕";
+            }
+        }
+
+        function closeMenu() {
+
+            mobileMenu.classList.remove("active");
+            overlay.classList.remove("active");
+
+            document.body.classList.remove("mobile-nav-open");
+
+            menu.setAttribute("aria-expanded", "false");
+            menu.setAttribute("aria-label", "Open navigation menu");
+
+            mobileMenu.setAttribute("aria-hidden", "true");
+
+            if (menuIcon) {
+                menuIcon.textContent = "☰";
+            }
+        }
+
+        menu.addEventListener("click", function () {
+
+            if (mobileMenu.classList.contains("active")) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+
+        });
+
+        closeButton.addEventListener("click", closeMenu);
+        overlay.addEventListener("click", closeMenu);
+
+        mobileMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 900) {
+                closeMenu();
+            }
+        });
+
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeMobileNavbar);
+    } else {
+        initializeMobileNavbar();
+    }
+
+})();
+</script>
